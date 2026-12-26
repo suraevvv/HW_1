@@ -12,7 +12,7 @@ def normalize_title(value):
     return title
 
 def summary(tasks):
-    done=len(tasks)
+    done=sum(1 for t in tasks if t['done'])
     return {'total':len(tasks),'active':len(tasks)-done,'done':done}
 
 def load_tasks(path):
