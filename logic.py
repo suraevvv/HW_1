@@ -7,7 +7,7 @@ import uuid
 def normalize_title(value):
     if not isinstance(value,str):raise ValueError('Введите название дела.')
     title=value.strip()
-    if not 4 <= len(title) <= 60:
+    if not 3 <= len(title) <= 60:
         raise ValueError('Название должно содержать от 3 до 60 символов.')
     return title
 

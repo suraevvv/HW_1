@@ -31,12 +31,16 @@ class TestNormalizeTitle(unittest.TestCase):
     def test_пробелы_по_краям_обрезаются(self):
         self.assertEqual(normalize_title('  Отчёт  '), 'Отчёт')
 
-    def test_нижняя_граница_4_символа(self):
-        self.assertEqual(normalize_title('Дело'), 'Дело')
+    def test_нижняя_граница_3_символа(self):
+        self.assertEqual(normalize_title('Дел'), 'Дел')
 
-    def test_три_символа_отклоняются(self):
+    def test_два_символа_отклоняются(self):
         with self.assertRaises(ValueError):
-            normalize_title('Дел')
+            normalize_title('Де')
+
+    def test_один_символ_отклоняется(self):
+        with self.assertRaises(ValueError):
+            normalize_title('Д')
 
     def test_верхняя_граница_60_символов(self):
         title = 'а' * 60
@@ -54,9 +58,9 @@ class TestNormalizeTitle(unittest.TestCase):
         with self.assertRaises(ValueError):
             normalize_title('     ')
 
-    def test_после_обрезки_менее_4_символов(self):
+    def test_после_обрезки_менее_3_символов(self):
         with self.assertRaises(ValueError):
-            normalize_title('  Дел  ')  # после strip -> 3 символа
+            normalize_title('  Де  ')  # после strip -> 2 символа
 
     def test_нестроковые_значения(self):
         for value in (None, 123, 12.5, ['Дело'], {'a': 1}, b'Delo'):
