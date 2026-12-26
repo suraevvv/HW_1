@@ -25,7 +25,7 @@ def load_tasks(path):
     for task in tasks:
         if not isinstance(task,dict) or set(task)!={'id','title','done'} or not isinstance(task['id'],str) or not isinstance(task['title'],str) or not isinstance(task['done'],bool):
             raise ValueError('Файл данных повреждён. Не заменяйте его пустым списком.')
-    return []
+    return tasks
 
 def save_tasks(path,tasks):
     path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)
