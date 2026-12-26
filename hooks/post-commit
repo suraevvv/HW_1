@@ -1,0 +1,5 @@
+#!/bin/sh
+# Автообновление журнала версий после каждого коммита.
+# Подключение: git config core.hooksPath hooks
+python "$(dirname "$0")/update_versions.py"
+exit 0

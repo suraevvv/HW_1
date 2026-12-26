@@ -1,0 +1,31 @@
+# Служебные документы
+Promt.md
+Promt_2.md
+Start.md
+
+# Журнал версий (ведётся локально)
+reports/
+
+# Артефакты тестов и отчёты о багах
+tests/checks/
+tests/bags/
+
+# Данные приложения
+runtime/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Временные файлы
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+
+# Git-хуки подключаются командой: git config core.hooksPath hooks
+# сама папка hooks/ версионируется вместе с проектом
